@@ -1,0 +1,107 @@
+# TICKET 1 — Ver todos los goles
+GET http://localhost:3000/goles
+
+###
+
+# TICKET 2 — Registrar un gol nuevo
+POST http://localhost:3000/goles
+Content-Type: application/json
+
+{
+  "id": 5,
+  "jugador": "Bellingham",
+  "seleccion": "Inglaterra",
+  "minuto": 78
+}
+
+###
+
+# BONUS — Goles de una selección
+GET http://localhost:3000/goles/seleccion/Brasil
+
+###
+
+# TICKET 1 (hoy) — Corregir el minuto de un gol
+PUT http://localhost:3000/goles/2
+Content-Type: application/json
+ 
+{
+  "id": 2,
+  "jugador": "Mbappé",
+  "seleccion": "Francia",
+  "minuto": 39
+}
+ 
+###
+ 
+# TICKET 2 (hoy) — Anular un gol por VAR
+DELETE http://localhost:3000/goles/3
+ 
+###
+ 
+# 🔥 EXTRA 1 (hoy) — Goles ordenados por minuto
+GET http://localhost:3000/goles/ordenados
+ 
+###
+ 
+# 🔥 EXTRA 2 (hoy) — Estadísticas del partido
+GET http://localhost:3000/goles/estadisticas
+
+###
+
+# TICKET 1 — Ver todas las tarjetas
+GET http://localhost:3000/tarjetas
+
+###
+
+# TICKET 2 — Registrar una tarjeta nueva
+POST http://localhost:3000/tarjetas
+Content-Type: application/json
+
+{
+  "id": 4,
+  "jugador": "Messi",
+  "seleccion": "Argentina",
+  "tipo": "amarilla",
+  "minuto": 67
+}
+
+###
+
+# TICKET 3 — Ver una tarjeta por ID
+GET http://localhost:3000/tarjetas/4
+
+###
+
+# TICKET 4 — Actualizar una tarjeta
+PUT http://localhost:3000/tarjetas/4
+Content-Type: application/json
+
+{
+  "jugador": "Messi",
+  "seleccion": "Argentina",
+  "tipo": "roja",
+  "minuto": 70
+}
+
+###
+
+# Verificar que se actualizó
+GET http://localhost:3000/tarjetas/4
+
+###
+
+# 🔥 BONUS — Ver tarjetas por tipo
+GET http://localhost:3000/tarjetas/tipo/roja
+
+###
+
+# TICKET 5 — Eliminar una tarjeta
+DELETE http://localhost:3000/tarjetas/4
+
+###
+
+# Verificar que fue eliminada (debería devolver 404)
+GET http://localhost:3000/tarjetas/4
+
+###
